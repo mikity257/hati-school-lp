@@ -157,30 +157,51 @@ a { text-decoration: none; color: inherit; }
   z-index: 1;
 }
 
-/* テキスト */
+/* テキスト（下部寄せ） */
 .hero-content {
-  position: relative; z-index: 2;
-  text-align: center; padding: 0 2rem;
-  max-width: 860px;
+  position: absolute;
+  bottom: 5.5rem;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 2;
+  text-align: center;
+  padding: 0 2rem;
+  width: 100%;
+  max-width: 700px;
 }
 .hero-eyebrow {
   font-size: 0.72rem; letter-spacing: 0.28em;
   color: var(--gold-light); text-transform: uppercase;
-  margin-bottom: 2rem;
+  margin-bottom: 1.2rem;
 }
-.hero-title {
-  font-family: var(--serif);
-  font-size: clamp(2.6rem, 6vw, 5.2rem);
-  font-weight: 300;
+/* 縦書きキャッチコピー（境目またがり） */
+.hero-vtexts {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-46%, -50%); /* やや右寄り */
+  z-index: 2;
+  display: flex;
+  gap: 0.6rem;
+  pointer-events: none;
+}
+.hero-vtext {
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+  font-family: 'Noto Sans JP', sans-serif;
+  font-size: clamp(3rem, 7vw, 6rem);
+  font-weight: 700;
   color: var(--white);
-  line-height: 1.25; letter-spacing: 0.02em;
-  margin-bottom: 2rem;
+  letter-spacing: 0.12em;
+  line-height: 1;
+  text-shadow:
+    0 2px 12px rgba(0,0,0,0.45),
+    0 0  40px rgba(0,0,0,0.25);
 }
-.hero-title em { font-style: italic; color: var(--gold-light); }
 .hero-desc {
-  font-size: 1.05rem; line-height: 2;
+  font-size: 0.95rem; line-height: 2;
   color: rgba(255,255,255,0.82);
-  margin-bottom: 3.5rem;
+  margin-bottom: 2rem;
   letter-spacing: 0.04em;
 }
 .hero-actions {
@@ -629,6 +650,8 @@ a { text-decoration: none; color: inherit; }
   }
 
   /* Hero */
+  .hero-vtexts { gap: 0.3rem; transform: translate(-46%, -55%); }
+  .hero-content { bottom: 4rem; }
   .hero-actions { flex-direction: column; }
   .btn-primary, .btn-ghost { width: 100%; max-width: 280px; }
   .sp-br { display: block; }

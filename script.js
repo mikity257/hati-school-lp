@@ -33,22 +33,19 @@ staggerContainers.forEach(selector => {
 (function () {
   const imgL2   = document.querySelector('.panel-left .img-l2');
   const HOLD_MS = 2500; // 各画像の表示時間
-  const FADE_MS = 1200; // フェードの所要時間（CSSと合わせる）
+  const FADE_MS = 1200; // フェード時間（CSS transition と合わせる）
 
-  function cycle() {
-    // hero-left.png → hero-left2.png へフェードイン
-    setTimeout(() => {
-      imgL2.classList.add('visible');
-
-      // hero-left2.png を表示後、フェードアウトして元に戻る
-      setTimeout(() => {
-        imgL2.classList.remove('visible');
-        setTimeout(cycle, FADE_MS + HOLD_MS);
-      }, HOLD_MS);
-    }, HOLD_MS);
+  function showL2() {
+    imgL2.classList.add('visible');
+    setTimeout(showL1, FADE_MS + HOLD_MS);
   }
 
-  cycle();
+  function showL1() {
+    imgL2.classList.remove('visible');
+    setTimeout(showL2, FADE_MS + HOLD_MS);
+  }
+
+  setTimeout(showL2, HOLD_MS);
 })();
 
 /* ===== MOBILE NAV ===== */

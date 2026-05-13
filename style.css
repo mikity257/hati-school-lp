@@ -92,7 +92,7 @@ a { text-decoration: none; color: inherit; }
 .nav-toggle.open span:nth-child(2) { opacity: 0; }
 .nav-toggle.open span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
 
-/* ===== HERO SLIDESHOW ===== */
+/* ===== HERO SPLIT ===== */
 #hero {
   position: relative;
   min-height: 100svh;
@@ -100,61 +100,64 @@ a { text-decoration: none; color: inherit; }
   overflow: hidden;
 }
 
-/* スライド本体 */
-.hero-slides { position: absolute; inset: 0; }
-
-.hero-slide {
+/* 左右分割 */
+.hero-split {
   position: absolute; inset: 0;
+  display: flex;
+}
+.hero-panel {
+  flex: 1;
+  overflow: hidden;
+  position: relative;
+}
+
+/* 各パネル画像（余白でKen Burns用スペース確保） */
+.hero-panel-img {
+  position: absolute; inset: -8%;
   background-size: cover;
   background-position: center;
-  opacity: 0;
-  transition: opacity 1.2s ease-in-out;
-  will-change: opacity;
+  will-change: transform;
 }
-.hero-slide.active { opacity: 1; }
-
-.hero-slide.slide-1 {
+.panel-left .hero-panel-img {
   background-image: url('hero-left.png');
-  background-color: #3A2A1E;
+  animation: kenBurnsL 10s ease-in-out infinite alternate;
 }
-.hero-slide.slide-2 {
+.panel-right .hero-panel-img {
   background-image: url('hero-right.png');
-  background-color: #2A2010;
+  animation: kenBurnsR 10s ease-in-out infinite alternate;
+  animation-delay: -5s;
 }
 
-/* 画像が設定されたときのオーバーレイ */
-.hero-overlay {
-  position: absolute; inset: 0;
-  background: linear-gradient(
-    to bottom,
-    rgba(30, 20, 10, 0.45) 0%,
-    rgba(20, 12, 6, 0.55) 100%
-  );
+/* 左：右上→左下 */
+@keyframes kenBurnsL {
+  from { transform: scale(1.07) translate( 2%,  1%); }
+  to   { transform: scale(1.00) translate(-1%, -1%); }
+}
+/* 右：左下→右上（逆位相） */
+@keyframes kenBurnsR {
+  from { transform: scale(1.00) translate(-1%, -1%); }
+  to   { transform: scale(1.07) translate( 2%,  1%); }
+}
+
+/* 中央の仕切り線 */
+.panel-left::after {
+  content: '';
+  position: absolute; top: 0; right: 0; bottom: 0;
+  width: 2px;
+  background: rgba(255,255,255,0.3);
   z-index: 1;
 }
 
-/* ドット ナビ */
-.hero-dots {
-  position: absolute; bottom: 5.5rem; left: 50%;
-  transform: translateX(-50%);
-  display: flex; gap: 0.6rem;
-  z-index: 3;
-}
-.hero-dot {
-  width: 8px; height: 8px;
-  border-radius: 50%;
-  border: 1.5px solid rgba(255,255,255,0.6);
-  background: transparent;
-  cursor: pointer;
-  transition: background 0.3s, border-color 0.3s, transform 0.3s;
-  padding: 0;
-}
-.hero-dot.active {
-  background: var(--gold);
-  border-color: var(--gold);
-  transform: scale(1.2);
+/* オーバーレイ（テキスト可読性確保） */
+.hero-overlay {
+  position: absolute; inset: 0;
+  background:
+    linear-gradient(to right,  rgba(15,8,4,0.52) 0%, rgba(15,8,4,0.28) 50%, rgba(15,8,4,0.52) 100%),
+    linear-gradient(to bottom, rgba(15,8,4,0.15) 0%, rgba(15,8,4,0.48) 100%);
+  z-index: 1;
 }
 
+/* テキスト */
 .hero-content {
   position: relative; z-index: 2;
   text-align: center; padding: 0 2rem;
@@ -173,13 +176,10 @@ a { text-decoration: none; color: inherit; }
   line-height: 1.25; letter-spacing: 0.02em;
   margin-bottom: 2rem;
 }
-.hero-title em {
-  font-style: italic;
-  color: var(--gold-light);
-}
+.hero-title em { font-style: italic; color: var(--gold-light); }
 .hero-desc {
   font-size: 1.05rem; line-height: 2;
-  color: rgba(255,255,255,0.75);
+  color: rgba(255,255,255,0.82);
   margin-bottom: 3.5rem;
   letter-spacing: 0.04em;
 }
@@ -204,26 +204,22 @@ a { text-decoration: none; color: inherit; }
   padding: 1rem 2.5rem; border-radius: var(--radius);
   transition: border-color 0.3s, color 0.3s, background 0.3s;
 }
-.btn-ghost:hover {
-  border-color: var(--gold);
-  color: var(--gold);
-  background: rgba(192,128,80,0.08);
-}
+.btn-ghost:hover { border-color: var(--gold); color: var(--gold); background: rgba(192,128,80,0.08); }
 .hero-scroll {
   position: absolute; bottom: 2.8rem; left: 50%; transform: translateX(-50%);
   display: flex; flex-direction: column; align-items: center; gap: 0.8rem;
-  color: rgba(255,255,255,0.4);
+  color: rgba(255,255,255,0.45);
   font-size: 0.62rem; letter-spacing: 0.2em; text-transform: uppercase;
   z-index: 2;
 }
 .hero-scroll-line {
   width: 1px; height: 44px;
-  background: linear-gradient(to bottom, rgba(255,255,255,0.4), transparent);
+  background: linear-gradient(to bottom, rgba(255,255,255,0.45), transparent);
   animation: scrollPulse 2s ease-in-out infinite;
 }
 @keyframes scrollPulse {
-  0%   { transform: scaleY(0); transform-origin: top; opacity: 1; }
-  49%  { transform: scaleY(1); transform-origin: top; opacity: 1; }
+  0%   { transform: scaleY(0); transform-origin: top;    opacity: 1; }
+  49%  { transform: scaleY(1); transform-origin: top;    opacity: 1; }
   50%  { transform: scaleY(1); transform-origin: bottom; opacity: 1; }
   100% { transform: scaleY(0); transform-origin: bottom; opacity: 0; }
 }

@@ -28,51 +28,6 @@ staggerContainers.forEach(selector => {
   });
 });
 
-/* ===== HERO SLIDESHOW ===== */
-(function () {
-  const slides    = document.querySelectorAll('.hero-slide');
-  const dots      = document.querySelectorAll('.hero-dot');
-  const INTERVAL  = 5000;
-  const FADE_TIME = 1200;
-  let current  = 0;
-  let timer    = null;
-  let isAnimating = false;
-
-  function goTo(index) {
-    if (isAnimating || index === current) return;
-    isAnimating = true;
-
-    slides[current].classList.remove('active');
-    slides[current].setAttribute('aria-hidden', 'true');
-    dots[current].classList.remove('active');
-
-    current = index;
-
-    slides[current].classList.add('active');
-    slides[current].setAttribute('aria-hidden', 'false');
-    dots[current].classList.add('active');
-
-    setTimeout(() => { isAnimating = false; }, FADE_TIME);
-  }
-
-  function next() {
-    goTo((current + 1) % slides.length);
-  }
-
-  function startTimer() {
-    clearInterval(timer);
-    timer = setInterval(next, INTERVAL);
-  }
-
-  dots.forEach(dot => {
-    dot.addEventListener('click', () => {
-      goTo(Number(dot.dataset.index));
-      startTimer();
-    });
-  });
-
-  startTimer();
-})();
 
 /* ===== MOBILE NAV ===== */
 const toggle   = document.getElementById('navToggle');

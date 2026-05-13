@@ -129,7 +129,7 @@ a { text-decoration: none; color: inherit; }
   animation: kenBurnsL 10s ease-in-out infinite alternate;
   z-index: 2;
   opacity: 0;
-  transition: opacity 1.8s ease-in-out;
+  transition: opacity 1.2s ease-in-out;
   filter: brightness(0.65);
 }
 .panel-left .img-l2.visible {

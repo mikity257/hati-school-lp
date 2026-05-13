@@ -32,8 +32,8 @@ staggerContainers.forEach(selector => {
 /* ===== HERO LEFT PANEL FADE LOOP ===== */
 (function () {
   const imgL2   = document.querySelector('.panel-left .img-l2');
-  const HOLD_MS = 5000; // 各画像の表示時間
-  const FADE_MS = 1800; // フェードの所要時間（CSSと合わせる）
+  const HOLD_MS = 2500; // 各画像の表示時間
+  const FADE_MS = 1200; // フェードの所要時間（CSSと合わせる）
 
   function cycle() {
     // hero-left.png → hero-left2.png へフェードイン

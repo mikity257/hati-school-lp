@@ -198,10 +198,13 @@ a { text-decoration: none; color: inherit; }
 /* 右パネル中央 */
 .vtext-right { left: 75%;  transform: translate(-50%, -50%); }
 .hero-desc {
-  font-size: 0.95rem; line-height: 2;
-  color: rgba(255,255,255,0.82);
+  font-family: 'Noto Serif JP', 'Yu Mincho', 'Hiragino Mincho ProN', serif;
+  font-size: clamp(1.05rem, 2vw, 1.3rem);
+  font-weight: 400;
+  line-height: 2;
+  color: rgba(255,255,255,0.88);
   margin-bottom: 2rem;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.08em;
 }
 .hero-actions {
   display: flex; align-items: center; justify-content: center; gap: 1.5rem;

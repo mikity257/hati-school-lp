@@ -118,9 +118,21 @@ a { text-decoration: none; color: inherit; }
   background-position: center;
   will-change: transform;
 }
-.panel-left .hero-panel-img {
+/* 左パネル：2枚重ねでフェード切り替え */
+.panel-left .img-l1 {
   background-image: url('hero-left.png');
   animation: kenBurnsL 10s ease-in-out infinite alternate;
+  z-index: 1;
+}
+.panel-left .img-l2 {
+  background-image: url('hero-left2.png');
+  animation: kenBurnsL 10s ease-in-out infinite alternate;
+  z-index: 2;
+  opacity: 0;
+  transition: opacity 1.8s ease-in-out;
+}
+.panel-left .img-l2.visible {
+  opacity: 1;
 }
 .panel-right .hero-panel-img {
   background-image: url('hero-right.png');

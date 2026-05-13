@@ -29,23 +29,26 @@ staggerContainers.forEach(selector => {
 });
 
 
-/* ===== HERO LEFT PANEL FADE LOOP ===== */
+/* ===== HERO PANELS FADE LOOP（左右同時） ===== */
 (function () {
   const imgL2   = document.querySelector('.panel-left .img-l2');
+  const imgR2   = document.querySelector('.panel-right .img-r2');
   const HOLD_MS = 2500; // 各画像の表示時間
   const FADE_MS = 1200; // フェード時間（CSS transition と合わせる）
 
-  function showL2() {
+  function showSecond() {
     imgL2.classList.add('visible');
-    setTimeout(showL1, FADE_MS + HOLD_MS);
+    imgR2.classList.add('visible');
+    setTimeout(showFirst, FADE_MS + HOLD_MS);
   }
 
-  function showL1() {
+  function showFirst() {
     imgL2.classList.remove('visible');
-    setTimeout(showL2, FADE_MS + HOLD_MS);
+    imgR2.classList.remove('visible');
+    setTimeout(showSecond, FADE_MS + HOLD_MS);
   }
 
-  setTimeout(showL2, HOLD_MS);
+  setTimeout(showSecond, HOLD_MS);
 })();
 
 /* ===== MOBILE NAV ===== */

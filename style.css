@@ -174,30 +174,29 @@ a { text-decoration: none; color: inherit; }
   color: var(--gold-light); text-transform: uppercase;
   margin-bottom: 1.2rem;
 }
-/* 縦書きキャッチコピー（境目またがり） */
-.hero-vtexts {
+/* 縦書きキャッチコピー（左右独立配置） */
+.hero-vtext {
   position: absolute;
   top: 50%;
-  left: 50%;
-  transform: translate(-46%, -50%); /* やや右寄り */
+  transform: translateY(-50%);
   z-index: 2;
-  display: flex;
-  gap: 0.6rem;
-  pointer-events: none;
-}
-.hero-vtext {
   writing-mode: vertical-rl;
   text-orientation: mixed;
-  font-family: 'Noto Sans JP', sans-serif;
-  font-size: clamp(3rem, 7vw, 6rem);
-  font-weight: 700;
+  font-family: 'Noto Serif JP', 'Yu Mincho', 'Hiragino Mincho ProN', serif;
+  font-size: clamp(1.4rem, 2.8vw, 2.6rem);
+  font-weight: 400;
   color: var(--white);
-  letter-spacing: 0.12em;
+  letter-spacing: 0.18em;
   line-height: 1;
+  pointer-events: none;
   text-shadow:
-    0 2px 12px rgba(0,0,0,0.45),
-    0 0  40px rgba(0,0,0,0.25);
+    0 1px 8px rgba(0,0,0,0.5),
+    0 0 24px rgba(0,0,0,0.3);
 }
+/* 左パネル中央 */
+.vtext-left  { left: 25%;  transform: translate(-50%, -50%); }
+/* 右パネル中央 */
+.vtext-right { left: 75%;  transform: translate(-50%, -50%); }
 .hero-desc {
   font-size: 0.95rem; line-height: 2;
   color: rgba(255,255,255,0.82);
@@ -650,7 +649,6 @@ a { text-decoration: none; color: inherit; }
   }
 
   /* Hero */
-  .hero-vtexts { gap: 0.3rem; transform: translate(-46%, -55%); }
   .hero-content { bottom: 4rem; }
   .hero-actions { flex-direction: column; }
   .btn-primary, .btn-ghost { width: 100%; max-width: 280px; }

@@ -32,7 +32,12 @@
 
   <!-- ===== HERO ===== -->
   <section id="hero">
-    <div class="hero-bg"></div>
+    <!-- スライド画像: hero-slide-1.jpg / hero-slide-2.jpg を用意してください -->
+    <div class="hero-slides" id="heroSlides">
+      <div class="hero-slide slide-1 active" aria-hidden="false"></div>
+      <div class="hero-slide slide-2" aria-hidden="true"></div>
+    </div>
+    <div class="hero-overlay"></div>
     <div class="hero-content">
       <p class="hero-eyebrow reveal">HATI Malay-style Care School</p>
       <h1 class="hero-title reveal">
@@ -47,6 +52,10 @@
         <a href="#contact" class="btn-primary">無料個別相談を予約する</a>
         <a href="#features" class="btn-ghost">講座について知る</a>
       </div>
+    </div>
+    <div class="hero-dots" id="heroDots">
+      <button class="hero-dot active" data-index="0" aria-label="スライド1"></button>
+      <button class="hero-dot" data-index="1" aria-label="スライド2"></button>
     </div>
     <div class="hero-scroll">
       <span>Scroll</span>
@@ -115,7 +124,7 @@
   </section>
 
   <!-- ===== TARGET ===== -->
-  <section id="target" class="section section-dark">
+  <section id="target" class="section section-warm">
     <div class="container">
       <div class="section-header reveal">
         <span class="section-label">For You</span>
@@ -326,7 +335,7 @@
   </section>
 
   <!-- ===== CONTACT ===== -->
-  <section id="contact" class="section section-dark">
+  <section id="contact" class="section section-warm">
     <div class="container">
       <div class="section-header reveal">
         <span class="section-label">Contact</span>

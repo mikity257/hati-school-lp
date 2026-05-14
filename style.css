@@ -482,9 +482,20 @@ a { text-decoration: none; color: inherit; }
   padding-left: 1rem;
   font-style: italic;
 }
+.voice-footer {
+  display: flex; align-items: center; gap: 0.8rem;
+  justify-content: flex-end;
+}
+.voice-avatar {
+  width: 44px; height: 44px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid var(--warm);
+  flex-shrink: 0;
+}
 .voice-name {
   font-size: 0.78rem; letter-spacing: 0.1em;
-  color: var(--text-light); text-align: right;
+  color: var(--text-light);
 }
 
 .voices-more { text-align: center; margin-top: 1rem; }
